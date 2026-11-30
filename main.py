@@ -27,6 +27,8 @@ def faults(text):
         found.append("entry is only whitespace")
     if "\n" in text or "\r" in text:
         found.append("entry spans more than one line")
+    if any(ord(ch) < 32 and ch not in ("\t",) for ch in text):
+        found.append("entry contains a control character")
     if len(text) > LIMIT_CHARS:
         found.append(
             "entry is %d characters, over the %d limit" % (len(text), LIMIT_CHARS)
